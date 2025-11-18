@@ -1,21 +1,17 @@
 import { Hono } from "hono";
 import { z } from "zod";
 import { zValidator } from "@hono/zod-validator";
-import { eq, and, desc, sql } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 import type { HonoContext } from "../types";
 import { orders, orderItems, cartItems, menuItems, orderStatusHistory } from "../db/schema";
 import { authenticatedOnly, requireAdmin } from "../middleware/auth";
-
-function generateOrderNumber() {
-  return `ORD-${Date.now()}-${Math.random().toString(36).substring(7).toUpperCase()}`;
-}
 
 export const orderRoutes = new Hono<HonoContext>()
   .use("*", authenticatedOnly)
   
   .get("/", async (c) => {
     const db = c.get("db");
-    const user = c.get("user");
+    const user = c.get("user")!;
     
     const userOrders = await db
       .select()
@@ -28,7 +24,7 @@ export const orderRoutes = new Hono<HonoContext>()
   
   .get("/:id", async (c) => {
     const db = c.get("db");
-    const user = c.get("user");
+    const user = c.get("user")!;
     const id = c.req.param("id");
     
     const order = await db
@@ -70,7 +66,7 @@ export const orderRoutes = new Hono<HonoContext>()
     ),
     async (c) => {
       const db = c.get("db");
-      const user = c.get("user");
+      const user = c.get("user")!;
       const data = c.req.valid("json");
       
       const cart = await db
@@ -97,7 +93,7 @@ export const orderRoutes = new Hono<HonoContext>()
       const tax = subtotal * 0.05;
       const total = subtotal + deliveryFee + tax;
       
-      const orderNumber = generateOrderNumber();
+      const orderNumber = `ORD-${Date.now()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
       const estimatedDeliveryTime = new Date();
       estimatedDeliveryTime.setMinutes(estimatedDeliveryTime.getMinutes() + 45);
       
@@ -170,7 +166,7 @@ export const orderRoutes = new Hono<HonoContext>()
     ),
     async (c) => {
       const db = c.get("db");
-      const user = c.get("user");
+      const user = c.get("user")!;
       const id = c.req.param("id");
       const data = c.req.valid("json");
       

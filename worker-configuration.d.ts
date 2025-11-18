@@ -13,6 +13,9 @@ declare namespace Cloudflare {
 		AUTUMN_SECRET_KEY: string;
 		RUNABLE_SECRET: string;
 		ADMIN_EMAIL: string;
+		PAYSTACK_SECRET_KEY?: string;
+		FLUTTERWAVE_SECRET_KEY?: string;
+		APP_URL?: string;
 		D1: D1Database;
 		ASSETS: Fetcher;
 	}

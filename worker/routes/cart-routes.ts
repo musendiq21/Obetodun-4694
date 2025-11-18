@@ -11,7 +11,7 @@ export const cartRoutes = new Hono<HonoContext>()
   
   .get("/", async (c) => {
     const db = c.get("db");
-    const user = c.get("user");
+    const user = c.get("user")!;
     
     const items = await db
       .select({
@@ -39,7 +39,7 @@ export const cartRoutes = new Hono<HonoContext>()
     ),
     async (c) => {
       const db = c.get("db");
-      const user = c.get("user");
+      const user = c.get("user")!;
       const data = c.req.valid("json");
       
       const menuItem = await db
@@ -102,7 +102,7 @@ export const cartRoutes = new Hono<HonoContext>()
     ),
     async (c) => {
       const db = c.get("db");
-      const user = c.get("user");
+      const user = c.get("user")!;
       const id = c.req.param("id");
       const data = c.req.valid("json");
       
@@ -122,7 +122,7 @@ export const cartRoutes = new Hono<HonoContext>()
   
   .delete("/:id", async (c) => {
     const db = c.get("db");
-    const user = c.get("user");
+    const user = c.get("user")!;
     const id = c.req.param("id");
     
     await db
@@ -134,7 +134,7 @@ export const cartRoutes = new Hono<HonoContext>()
   
   .delete("/", async (c) => {
     const db = c.get("db");
-    const user = c.get("user");
+    const user = c.get("user")!;
     
     await db.delete(cartItems).where(eq(cartItems.userId, user.id));
     

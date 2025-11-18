@@ -21,7 +21,7 @@ export const paymentRoutes = new Hono<HonoContext>()
     ),
     async (c) => {
       const db = c.get("db");
-      const user = c.get("user");
+      const user = c.get("user")!;
       const data = c.req.valid("json");
       
       const order = await db
