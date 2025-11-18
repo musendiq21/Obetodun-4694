@@ -1,10 +1,9 @@
 import { sqliteTable, text, integer, real } from "drizzle-orm/sqlite-core";
-import { createId } from "@paralleldrive/cuid2";
 
 export * from "./auth-schema";
 
 export const categories = sqliteTable("categories", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   name: text("name").notNull(),
   description: text("description"),
   slug: text("slug").notNull().unique(),
@@ -15,7 +14,7 @@ export const categories = sqliteTable("categories", {
 });
 
 export const menuItems = sqliteTable("menu_items", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   categoryId: text("category_id").notNull().references(() => categories.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
   description: text("description"),
@@ -31,7 +30,7 @@ export const menuItems = sqliteTable("menu_items", {
 });
 
 export const orders = sqliteTable("orders", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   userId: text("user_id").notNull(),
   orderNumber: text("order_number").notNull().unique(),
   status: text("status", { 
@@ -60,7 +59,7 @@ export const orders = sqliteTable("orders", {
 });
 
 export const orderItems = sqliteTable("order_items", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   orderId: text("order_id").notNull().references(() => orders.id, { onDelete: "cascade" }),
   menuItemId: text("menu_item_id").notNull().references(() => menuItems.id),
   name: text("name").notNull(),
@@ -71,7 +70,7 @@ export const orderItems = sqliteTable("order_items", {
 });
 
 export const cartItems = sqliteTable("cart_items", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   userId: text("user_id").notNull(),
   menuItemId: text("menu_item_id").notNull().references(() => menuItems.id, { onDelete: "cascade" }),
   quantity: integer("quantity").notNull().default(1),
@@ -81,7 +80,7 @@ export const cartItems = sqliteTable("cart_items", {
 });
 
 export const addresses = sqliteTable("addresses", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   userId: text("user_id").notNull(),
   label: text("label").notNull(),
   fullAddress: text("full_address").notNull(),
@@ -95,7 +94,7 @@ export const addresses = sqliteTable("addresses", {
 });
 
 export const promoCodes = sqliteTable("promo_codes", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   code: text("code").notNull().unique(),
   description: text("description"),
   discountType: text("discount_type", { enum: ["percentage", "fixed"] }).notNull(),
@@ -111,7 +110,7 @@ export const promoCodes = sqliteTable("promo_codes", {
 });
 
 export const orderStatusHistory = sqliteTable("order_status_history", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   orderId: text("order_id").notNull().references(() => orders.id, { onDelete: "cascade" }),
   status: text("status").notNull(),
   notes: text("notes"),
@@ -120,7 +119,7 @@ export const orderStatusHistory = sqliteTable("order_status_history", {
 });
 
 export const riders = sqliteTable("riders", {
-  id: text("id").primaryKey().$defaultFn(() => createId()),
+  id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   name: text("name").notNull(),
   phone: text("phone").notNull(),
   email: text("email"),
