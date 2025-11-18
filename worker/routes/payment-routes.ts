@@ -63,7 +63,7 @@ export const paymentRoutes = new Hono<HonoContext>()
           }),
         });
         
-        const result = await response.json();
+        const result = await response.json() as any;
         
         if (result.status) {
           await db
@@ -117,7 +117,7 @@ export const paymentRoutes = new Hono<HonoContext>()
           }),
         });
         
-        const result = await response.json();
+        const result = await response.json() as any;
         
         if (result.status === "success") {
           await db
@@ -171,7 +171,7 @@ export const paymentRoutes = new Hono<HonoContext>()
           }
         );
         
-        const result = await response.json();
+        const result = await response.json() as any;
         
         if (result.status && result.data.status === "success") {
           const order = await db
@@ -212,7 +212,7 @@ export const paymentRoutes = new Hono<HonoContext>()
           }
         );
         
-        const result = await response.json();
+        const result = await response.json() as any;
         
         if (result.status === "success" && result.data.status === "successful") {
           const order = await db
